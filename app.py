@@ -16,7 +16,7 @@ def home():
 
 @app.route("/ask", methods=["POST"])
 def ask():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(force=True, silent=True) or {}
 
     question = str(data.get("question", "")).strip()
     language = data.get("language", "Hindi")
